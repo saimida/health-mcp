@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: health-mcp
+    runtime: node
+    plan: free
+    branch: master
+    buildCommand: npm install
+    startCommand: node paas-start.js
+    healthCheckPath: /healthz
+    envVars:
+      - key: HEALTH_INGEST_TOKEN
+        sync: false
+      - key: HEALTH_MCP_ACCESS_TOKEN
+        sync: false
+      - key: HEALTH_DATA_DIR
+        value: ./data
+      - key: HEALTH_TZ
+        value: Asia/Shanghai

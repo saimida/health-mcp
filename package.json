@@ -9,7 +9,7 @@
   "type": "commonjs",
   "main": "health-server.js",
   "scripts": {
-    "start": "node health-server.js",
+    "start": "node paas-start.js",
     "check": "node --check health-server.js && node --check shared/http-runtime.js",
     "test": "node --test"
   },
